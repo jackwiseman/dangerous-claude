@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+IMAGE="dangerous-claude"
+
+exec docker run -it \
+  -e CLAUDE_CODE_OAUTH_TOKEN="$(security find-generic-password -s 'Claude Code-credentials' -w | jq -r '.claudeAiOauth.accessToken')" \
+  -v "$(pwd):/workspace" \
+  -w /workspace \
+  "$IMAGE" "$@"
